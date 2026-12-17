@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Chi-square and Non-parametric Tests – ECS200 Research Methods in Ecology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./week08_multiple_regression.html" rel="next">
+<link href="./week06_time_series.html" rel="prev">
+<link href="./images/MU_CREST_Red.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c140cb0e3f64d73de25775a391ba3148.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.usefathom.com/script.js" data-site="QDWZORBB" defer=""></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./week01_quality_check.html">Weeks</a></li><li class="breadcrumb-item"><a href="./week07_chi_nonparametric.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chi-square and Non-parametric Tests</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/MU_wordmark_2021_red_RGB.jpg" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/MU_wordmark_2021_red_RGB.jpg" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">ECS200 Research Methods in Ecology</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/nicholaswunz/ecs200" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./R_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to R</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Weeks</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./week01_quality_check.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Quality Check</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./week02_tidy_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Tidy Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./week03_descriptive_stats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Descriptive Statistics and Figures</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./week04_diversity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Diversity Indices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./week05_inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Statistical Inference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./week06_time_series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">OPTIONAL: Time Series</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./week07_chi_nonparametric.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chi-square and Non-parametric Tests</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./week08_multiple_regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Multiple Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./week09_spatial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">OPTIONAL: Spatial Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./week10_movement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">OPTIONAL: Movement Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./week11_glm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Generalised Linear Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./week12_mixed_models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Mixed-Effects Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./week13_survival.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Survival Analysis</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./the_islands.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Islands</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./research_design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Research Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#before-we-start" id="toc-before-we-start" class="nav-link active" data-scroll-target="#before-we-start">Before we start</a>
+  <ul class="collapse">
+  <li><a href="#which-test-do-i-use" id="toc-which-test-do-i-use" class="nav-link" data-scroll-target="#which-test-do-i-use">Which test do I use?</a></li>
+  </ul></li>
+  <li><a href="#part-a-scores-and-ranks-non-parametric-tests" id="toc-part-a-scores-and-ranks-non-parametric-tests" class="nav-link" data-scroll-target="#part-a-scores-and-ranks-non-parametric-tests">Part A: Scores and ranks (non-parametric tests)</a>
+  <ul class="collapse">
+  <li><a href="#study-context" id="toc-study-context" class="nav-link" data-scroll-target="#study-context">Study context</a></li>
+  <li><a href="#background" id="toc-background" class="nav-link" data-scroll-target="#background">1. Background</a></li>
+  <li><a href="#visualise" id="toc-visualise" class="nav-link" data-scroll-target="#visualise">2. Visualise</a></li>
+  <li><a href="#check-assumptions" id="toc-check-assumptions" class="nav-link" data-scroll-target="#check-assumptions">3. Check assumptions</a></li>
+  <li><a href="#model" id="toc-model" class="nav-link" data-scroll-target="#model">4. Model</a></li>
+  <li><a href="#interpret" id="toc-interpret" class="nav-link" data-scroll-target="#interpret">5. Interpret</a></li>
+  </ul></li>
+  <li><a href="#part-b-counts-in-categories-chi-square-tests" id="toc-part-b-counts-in-categories-chi-square-tests" class="nav-link" data-scroll-target="#part-b-counts-in-categories-chi-square-tests">Part B: Counts in categories (chi-square tests)</a>
+  <ul class="collapse">
+  <li><a href="#b1.-comparing-proportions-predator-trapping-and-nest-success" id="toc-b1.-comparing-proportions-predator-trapping-and-nest-success" class="nav-link" data-scroll-target="#b1.-comparing-proportions-predator-trapping-and-nest-success">B1. Comparing proportions: predator trapping and nest success</a>
+  <ul class="collapse">
+  <li><a href="#study-context-1" id="toc-study-context-1" class="nav-link" data-scroll-target="#study-context-1">Study context</a></li>
+  <li><a href="#background-1" id="toc-background-1" class="nav-link" data-scroll-target="#background-1">1. Background</a></li>
+  <li><a href="#visualise-1" id="toc-visualise-1" class="nav-link" data-scroll-target="#visualise-1">2. Visualise</a></li>
+  <li><a href="#check-assumptions-1" id="toc-check-assumptions-1" class="nav-link" data-scroll-target="#check-assumptions-1">3. Check assumptions</a></li>
+  <li><a href="#model-1" id="toc-model-1" class="nav-link" data-scroll-target="#model-1">4. Model</a></li>
+  <li><a href="#interpret-1" id="toc-interpret-1" class="nav-link" data-scroll-target="#interpret-1">5. Interpret</a></li>
+  </ul></li>
+  <li><a href="#b2.-small-samples-fishers-exact-test" id="toc-b2.-small-samples-fishers-exact-test" class="nav-link" data-scroll-target="#b2.-small-samples-fishers-exact-test">B2. Small samples: Fisher’s exact test</a></li>
+  <li><a href="#b3.-goodness-of-fit-do-lizards-prefer-a-habitat" id="toc-b3.-goodness-of-fit-do-lizards-prefer-a-habitat" class="nav-link" data-scroll-target="#b3.-goodness-of-fit-do-lizards-prefer-a-habitat">B3. Goodness of fit: do lizards prefer a habitat?</a></li>
+  </ul></li>
+  <li><a href="#assessment" id="toc-assessment" class="nav-link" data-scroll-target="#assessment">Assessment</a></li>
+  <li><a href="#additional-resources" id="toc-additional-resources" class="nav-link" data-scroll-target="#additional-resources">Additional resources</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./week01_quality_check.html">Weeks</a></li><li class="breadcrumb-item"><a href="./week07_chi_nonparametric.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chi-square and Non-parametric Tests</span></a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chi-square and Non-parametric Tests</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li></ul></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Week 7</strong>: Tests for scores, ranks and counts in categories</p>
+<p>The tests in <a href="./week05_inference.html">Week 5</a> compare <strong>means</strong> and assume the data (strictly, the residuals) are roughly normal. Two common kinds of ecological data break that assumption:</p>
+<ul>
+<li><strong>Scores, ranks or strongly skewed values</strong>, such as a health score from 1 to 5, or a few very large values in a small sample. For these we use <strong>non-parametric tests</strong>, which compare the <em>ranks</em> of the values instead of the values themselves (Part A).</li>
+<li><strong>Categories instead of measurements</strong>, such as nests that fledged or failed, or frogs that are male or female. The data are then <strong>counts in categories</strong>, and we use <strong>chi-square</strong> and <strong>Fisher’s exact tests</strong> (Part B).</li>
+</ul>
+<p>Workshop materials are available in the GitHub repository <a href="https://github.com/nicholaswunz/ecs200">ECS200</a>.</p>
+<p><img src="images/base_model.png" class="img-fluid"></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Learning outcomes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this workshop you should be able to:</p>
+<ol type="1">
+<li>Decide when a non-parametric or a chi-square test is more suitable than a <em>t</em>-test or ANOVA.</li>
+<li>Run and interpret the Wilcoxon rank-sum and Kruskal–Wallis tests in R.</li>
+<li>Make a contingency table from raw data, check the expected counts, and run a chi-square test, a two-sample test for proportions or Fisher’s exact test.</li>
+<li>Test whether counts in categories match expected proportions (goodness of fit).</li>
+<li>Write a results sentence for each test.</li>
+</ol>
+</div>
+</div>
+<section id="before-we-start" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="before-we-start">Before we start</h2>
+<p>Download this week’s data and save it in the <code>data</code> folder of your workshop folder.</p>
+<p><a href="data/seedling_health.csv" class="btn btn-outline-danger btn-sm download-btn" download="seedling_health.csv"><i class="bi bi-download"></i> seedling_health.csv</a> <a href="data/shorebird_nests.csv" class="btn btn-outline-danger btn-sm download-btn" download="shorebird_nests.csv"><i class="bi bi-download"></i> shorebird_nests.csv</a></p>
+<p>All the tests this week come with R itself, so there are no new packages to install.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Week 7 workshop - Chi-square and non-parametric tests</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Written by Nicholas Wu, 1234578, 08/04/2027</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse) <span class="co"># data import, wrangling and plotting</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># setwd("C:/Users/YOUR-NAME/Documents/ECS200")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="which-test-do-i-use" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="which-test-do-i-use">Which test do I use?</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 27%">
+<col style="width: 11%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Your response is…</th>
+<th style="text-align: left;">Your question</th>
+<th style="text-align: left;">Test</th>
+<th style="text-align: left;">R function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Scores, ranks or skewed values, <strong>2 groups</strong></td>
+<td style="text-align: left;">Does one group tend to have higher values?</td>
+<td style="text-align: left;">Wilcoxon rank-sum test (Mann–Whitney <em>U</em> test)</td>
+<td style="text-align: left;"><code>wilcox.test(y ~ group)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Scores, ranks or skewed values, <strong>3+ groups</strong></td>
+<td style="text-align: left;">Do any groups differ? Which ones?</td>
+<td style="text-align: left;">Kruskal–Wallis test, then pairwise Wilcoxon tests</td>
+<td style="text-align: left;"><code>kruskal.test(y ~ group)</code>, <code>pairwise.wilcox.test()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A category (e.g.&nbsp;fledged/failed) in <strong>2 groups</strong></td>
+<td style="text-align: left;">Do the proportions differ?</td>
+<td style="text-align: left;">Two-sample test for proportions</td>
+<td style="text-align: left;"><code>prop.test(table)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A category in <strong>2 or more groups</strong></td>
+<td style="text-align: left;">Are the two categorical variables associated?</td>
+<td style="text-align: left;">Chi-square test of independence</td>
+<td style="text-align: left;"><code>chisq.test(table)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">As above, but some <strong>expected counts are below 5</strong></td>
+<td style="text-align: left;">Are they associated?</td>
+<td style="text-align: left;">Fisher’s exact test</td>
+<td style="text-align: left;"><code>fisher.test(table)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Counts in the categories of <strong>one</strong> variable</td>
+<td style="text-align: left;">Do they match the proportions I expect?</td>
+<td style="text-align: left;">Chi-square goodness-of-fit test</td>
+<td style="text-align: left;"><code>chisq.test(counts, p = ...)</code></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Parametric</strong> tests (<em>t</em>-test, ANOVA, regression) assume the data come from a known distribution, usually the normal distribution, and compare means. <strong>Non-parametric</strong> tests make no assumption about the shape of the distribution. The price is that they are a little less powerful when the data really are normal, and they give you a <em>p</em>-value but not a model you can extend with more predictors.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="part-a-scores-and-ranks-non-parametric-tests" class="level1 unnumbered">
+<h1 class="unnumbered">Part A: Scores and ranks (non-parametric tests)</h1>
+<p><strong>Question</strong>: Does fungicide dose affect the health of tomato seedlings?</p>
+<section id="study-context" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="study-context">Study context</h3>
+<p>A fungicide protects tomato seedlings against a fungal disease, but high doses can also damage the plants. To find out, 45 seedlings were randomly assigned to three treatments (15 each): <strong>control</strong> (no fungicide), a <strong>low</strong> dose and a <strong>high</strong> dose. After three weeks, a researcher who did not know the treatments gave each seedling a <strong>health score</strong> from 1 (dying) to 5 (very healthy).</p>
+<p>A health score is <strong>ordinal</strong>: a 4 is healthier than a 2, but it is not “twice as healthy”, and the step from 1 to 2 may not be the same size as the step from 4 to 5. So a mean score is hard to interpret, and with only five possible values the data cannot be normal. This is a job for a rank-based test.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>health_data <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/seedling_health.csv"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">dose =</span> <span class="fu">factor</span>(dose, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"low"</span>, <span class="st">"high"</span>)))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>dplyr<span class="sc">::</span><span class="fu">glimpse</span>(health_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 45
+Columns: 3
+$ seedling_id   &lt;chr&gt; "T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", …
+$ dose          &lt;fct&gt; control, control, control, control, control, control, co…
+$ health_rating &lt;dbl&gt; 4, 3, 4, 3, 5, 5, 2, 4, 4, 5, 4, 4, 1, 3, 5, 5, 3, 4, 1,…</code></pre>
+</div>
+</div>
+</section>
+<section id="background" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="background">1. Background</h2>
+<p>Non-parametric tests replace each value with its <strong>rank</strong>: the smallest value gets rank 1, the next rank 2, and so on. Tied values share the average of their ranks. The test then asks whether the ranks in one group tend to be higher than in another. Because only the order matters, one extreme value has little influence.</p>
+<p>The <strong>Wilcoxon rank-sum test</strong> (also called the <strong>Mann–Whitney <em>U</em> test</strong>) compares two groups:</p>
+<ol type="1">
+<li>Rank all the values from both groups together.</li>
+<li>Add up the ranks in each group.</li>
+<li>If one group tends to have higher values, its rank sum will be much larger than the other. The test statistic (<em>W</em> in R, <em>U</em> in the lecture) measures this.</li>
+</ol>
+<p>Here are the first steps for the control and high-dose seedlings:</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>health_two <span class="ot">&lt;-</span> health_data <span class="sc">%&gt;%</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(dose <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"high"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">dose =</span> <span class="fu">droplevels</span>(dose),           <span class="co"># drop the unused "low" level</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">rank =</span> <span class="fu">rank</span>(health_rating))         <span class="co"># rank all 30 seedlings together</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Sum of the ranks in each group</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>health_two <span class="sc">%&gt;%</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(dose) <span class="sc">%&gt;%</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(<span class="at">rank_sum =</span> <span class="fu">sum</span>(rank),</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>                   <span class="at">n        =</span> dplyr<span class="sc">::</span><span class="fu">n</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  dose    rank_sum     n
+  &lt;fct&gt;      &lt;dbl&gt; &lt;int&gt;
+1 control      296    15
+2 high         169    15</code></pre>
+</div>
+</div>
+<p>Control seedlings have a much larger rank sum, so they tend to have higher scores.</p>
+<p>The <strong>Kruskal–Wallis test</strong> is the extension to three or more groups, the non-parametric version of a one-way ANOVA. If it is significant, <strong>pairwise Wilcoxon tests</strong> (with <em>p</em>-values adjusted for the number of comparisons, like Tukey’s HSD) show which groups differ.</p>
+<p><strong>Hypotheses</strong>:</p>
+<ul>
+<li>H<sub>0</sub>: health scores are the same in all dose groups (no group tends to score higher).</li>
+<li>H<sub>1</sub>: at least one dose group tends to have higher or lower scores.</li>
+<li>Significance level: α = 0.05.</li>
+</ul>
+</section>
+<section id="visualise" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="visualise">2. Visualise</h2>
+<p>With only five possible scores, a boxplot hides most of the data. A bar chart of how many seedlings got each score in each group shows it all. Medians and quartiles are better summaries than means for ordinal data.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Number of seedlings with each score, one panel per dose</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(health_data, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> health_rating)) <span class="sc">+</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_bar</span>(<span class="at">fill =</span> <span class="st">"#e12744"</span>) <span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span> dose) <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Health score (1 = dying, 5 = very healthy)"</span>, <span class="at">y =</span> <span class="st">"Number of seedlings"</span>) <span class="sc">+</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week07_chi_nonparametric_files/figure-html/health-vis-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Median and interquartile range (IQR) of each group</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>health_data <span class="sc">%&gt;%</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(dose) <span class="sc">%&gt;%</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(<span class="at">median =</span> <span class="fu">median</span>(health_rating),</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>                   <span class="at">q1     =</span> <span class="fu">quantile</span>(health_rating, <span class="fl">0.25</span>), <span class="co"># lower quartile</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>                   <span class="at">q3     =</span> <span class="fu">quantile</span>(health_rating, <span class="fl">0.75</span>), <span class="co"># upper quartile</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>                   <span class="at">n      =</span> dplyr<span class="sc">::</span><span class="fu">n</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+  dose    median    q1    q3     n
+  &lt;fct&gt;    &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt;
+1 control      4   3     4.5    15
+2 low          3   2     3      15
+3 high         2   1.5   3      15</code></pre>
+</div>
+</div>
+<p>Control seedlings mostly scored 4 or 5, while high-dose seedlings mostly scored 1 or 2. The low dose sits in between.</p>
+</section>
+<section id="check-assumptions" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="check-assumptions">3. Check assumptions</h2>
+<p>Non-parametric tests have fewer assumptions, but they still have some.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 43%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Assumption</th>
+<th style="text-align: left;">How to check</th>
+<th style="text-align: left;">Here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Independence</strong>: each value comes from a different, unrelated unit</td>
+<td style="text-align: left;">Study design</td>
+<td style="text-align: left;">✅ One score per seedling, randomly assigned to a dose</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Similar shape</strong> of the distributions in each group (needed if you want to talk about a difference in <em>medians</em>)</td>
+<td style="text-align: left;">Compare the bar charts</td>
+<td style="text-align: left;">✅ Roughly similar spread, shifted up or down</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">The response can be <strong>ordered</strong></td>
+<td style="text-align: left;">Think about the variable</td>
+<td style="text-align: left;">✅ Scores from 1 to 5</td>
+</tr>
+</tbody>
+</table>
+<p>There is no normality or equal-variance assumption.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>When are these tests NOT appropriate? (click to expand)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 64%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Situation</th>
+<th style="text-align: left;">What to do instead</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">The same individuals measured twice (before/after, left/right)</td>
+<td style="text-align: left;"><strong>Wilcoxon signed-rank test</strong>, <code>wilcox.test(before, after, paired = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The data are roughly normal</td>
+<td style="text-align: left;">A <em>t</em>-test or ANOVA (Week 5) is more powerful and also gives you the size of the difference</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">You need more than one predictor, or a numeric predictor</td>
+<td style="text-align: left;">Use a model: multiple regression (Week 8) or a GLM (Week 11). For a monotonic relationship between two numeric variables, <strong>Spearman’s rank correlation</strong>, <code>cor.test(x, y, method = "spearman")</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The response is a category (alive/dead, male/female)</td>
+<td style="text-align: left;">Chi-square or Fisher’s exact test (Part B)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Many tied values</td>
+<td style="text-align: left;">The test still works, but R cannot calculate an exact <em>p</em>-value. Add <code>exact = FALSE</code> to stop the warning</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="model" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="model">4. Model</h2>
+<p><strong>Two groups</strong>: control versus high dose with the Wilcoxon rank-sum test. The formula works the same way as in <code>t.test()</code>.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>health_wilcox <span class="ot">&lt;-</span> <span class="fu">wilcox.test</span>(health_rating <span class="sc">~</span> dose,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>                             <span class="at">data  =</span> health_two,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>                             <span class="at">exact =</span> <span class="cn">FALSE</span>) <span class="co"># many tied scores, so use the normal approximation</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>health_wilcox</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon rank sum test with continuity correction
+
+data:  health_rating by dose
+W = 176, p-value = 0.007554
+alternative hypothesis: true location shift is not equal to 0</code></pre>
+</div>
+</div>
+<p><strong>Three groups</strong>: all doses with the Kruskal–Wallis test, followed by pairwise Wilcoxon tests. The Holm adjustment keeps the overall chance of a false positive at 5%.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>health_kw <span class="ot">&lt;-</span> <span class="fu">kruskal.test</span>(health_rating <span class="sc">~</span> dose, <span class="at">data =</span> health_data)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>health_kw</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Kruskal-Wallis rank sum test
+
+data:  health_rating by dose
+Kruskal-Wallis chi-squared = 8.4463, df = 2, p-value = 0.01465</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Which doses differ? Pairwise Wilcoxon tests with Holm-adjusted p-values</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>health_pairs <span class="ot">&lt;-</span> <span class="fu">pairwise.wilcox.test</span>(health_data<span class="sc">$</span>health_rating, health_data<span class="sc">$</span>dose,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                                     <span class="at">p.adjust.method =</span> <span class="st">"holm"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                                     <span class="at">exact =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>health_pairs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pairwise comparisons using Wilcoxon rank sum test with continuity correction 
+
+data:  health_data$health_rating and health_data$dose 
+
+     control low  
+low  0.072   -    
+high 0.023   0.357
+
+P value adjustment method: holm </code></pre>
+</div>
+</div>
+</section>
+<section id="interpret" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="interpret">5. Interpret</h2>
+<p>Reading the output:</p>
+<ul>
+<li><strong>Wilcoxon test</strong>: <code>W</code> is the test statistic (the rank sum of the first group minus its smallest possible value), and <code>p-value</code> is the probability of a difference in ranks this large if the null hypothesis were true. R reports <em>W</em> for the first group (control), not the smaller of the two values as in the lecture; the conclusion is the same.</li>
+<li><strong>Kruskal–Wallis test</strong>: <code>Kruskal-Wallis chi-squared</code> is the test statistic, <code>df</code> is the number of groups − 1, and <code>p-value</code> tests whether any group differs.</li>
+<li><strong>Pairwise tests</strong>: a table of adjusted <em>p</em>-values, one for each pair of doses.</li>
+</ul>
+<p><strong>Methods sentence</strong>: <em>Because health scores were ordinal, differences among fungicide doses were tested with a Kruskal–Wallis test followed by pairwise Wilcoxon rank-sum tests with Holm-adjusted p-values, using R. Significance was set at α = 0.05.</em></p>
+<p><strong>Results sentence</strong>:</p>
+<blockquote class="blockquote">
+<p>Seedling health differed among fungicide doses (Kruskal–Wallis χ<sup>2</sup><sub>2</sub> = 8.45, <em>p</em> = 0.015; Fig. 1). Seedlings given the high dose had lower health scores (median = 2) than control seedlings (median = 4; pairwise Wilcoxon, <em>p</em> = 0.023), while the low dose (median = 3) did not differ clearly from either the control (<em>p</em> = 0.072) or the high dose (<em>p</em> = 0.357).</p>
+</blockquote>
+</section>
+</section>
+<section id="part-b-counts-in-categories-chi-square-tests" class="level1 unnumbered">
+<h1 class="unnumbered">Part B: Counts in categories (chi-square tests)</h1>
+<p>When the response is a category, each observation simply falls into one group, so the data are <strong>counts</strong>: how many nests fledged, how many frogs were male. We arrange the counts in a <strong>contingency table</strong> and compare them with the counts we would <em>expect</em> if the null hypothesis were true.</p>
+<section id="b1.-comparing-proportions-predator-trapping-and-nest-success" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="b1.-comparing-proportions-predator-trapping-and-nest-success">B1. Comparing proportions: predator trapping and nest success</h2>
+<p><strong>Question</strong>: Does trapping introduced predators improve the nesting success of a ground-nesting shorebird?</p>
+<section id="study-context-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="study-context-1">Study context</h3>
+<p>The eggs and chicks of many ground-nesting shorebirds are eaten by introduced predators such as foxes. To test whether predator control helps, researchers monitored 40 nests at a <strong>control</strong> site (no predator management) and 40 nests at a <strong>trapped</strong> site (foxes removed by trapping) during one breeding season. Each nest was recorded as <strong>fledged</strong> (at least one chick fledged) or <strong>failed</strong>.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>nest_data <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/shorebird_nests.csv"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">site    =</span> <span class="fu">factor</span>(site, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"trapped"</span>)),</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">outcome =</span> <span class="fu">factor</span>(outcome, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"fledged"</span>, <span class="st">"failed"</span>))) <span class="co"># "success" first</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>dplyr<span class="sc">::</span><span class="fu">glimpse</span>(nest_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 80
+Columns: 3
+$ nest_id &lt;chr&gt; "N01", "N02", "N03", "N04", "N05", "N06", "N07", "N08", "N09",…
+$ site    &lt;fct&gt; control, control, control, control, control, control, control,…
+$ outcome &lt;fct&gt; failed, failed, failed, failed, failed, fledged, failed, faile…</code></pre>
+</div>
+</div>
+</section>
+<section id="background-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="background-1">1. Background</h3>
+<p>Let π<sub>c</sub> and π<sub>t</sub> be the proportions of nests that fledged at the control and trapped sites.</p>
+<ul>
+<li>H<sub>0</sub>: π<sub>c</sub> = π<sub>t</sub> (trapping does not change the proportion of nests that fledge).</li>
+<li>H<sub>1</sub>: π<sub>c</sub> ≠ π<sub>t</sub>.</li>
+</ul>
+<p>If H<sub>0</sub> were true, each site would have the same proportion of successful nests as the two sites combined. The <strong>expected count</strong> for each cell of the table is</p>
+<p><span class="math display">\[
+E = \frac{\text{row total} \times \text{column total}}{\text{grand total}}
+\]</span></p>
+<p>The <strong>chi-square statistic</strong> adds up how far each observed count (<em>O</em>) is from its expected count (<em>E</em>):</p>
+<p><span class="math display">\[
+\chi^2 = \sum \frac{(O - E)^2}{E}, \qquad \text{df} = (\text{rows} - 1) \times (\text{columns} - 1)
+\]</span></p>
+<p>A large χ<sup>2</sup> means the observed counts are far from what H<sub>0</sub> predicts. For a 2 × 2 table, the chi-square test of independence and the <strong>two-sample test for proportions</strong> (<code>prop.test()</code>) are the same test; <code>prop.test()</code> also gives you the two proportions and a confidence interval for their difference.</p>
+</section>
+<section id="visualise-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="visualise-1">2. Visualise</h3>
+<p>Raw data have one row per nest. <code>table()</code> counts them into a contingency table.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Contingency table: rows = site, columns = outcome</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>nest_table <span class="ot">&lt;-</span> <span class="fu">table</span>(nest_data<span class="sc">$</span>site, nest_data<span class="sc">$</span>outcome)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>nest_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>         
+          fledged failed
+  control       7     33
+  trapped      24     16</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Proportions in each row (each site)</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>(nest_table, <span class="at">margin =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>         
+          fledged failed
+  control   0.175  0.825
+  trapped   0.600  0.400</code></pre>
+</div>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stacked bars showing the proportion of nests in each outcome at each site</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(nest_data, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> site, <span class="at">fill =</span> outcome)) <span class="sc">+</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"fill"</span>) <span class="sc">+</span> <span class="co"># "fill" stacks the bars to a height of 1</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"fledged"</span> <span class="ot">=</span> <span class="st">"#e12744"</span>, <span class="st">"failed"</span> <span class="ot">=</span> <span class="st">"grey70"</span>)) <span class="sc">+</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Site"</span>, <span class="at">y =</span> <span class="st">"Proportion of nests"</span>, <span class="at">fill =</span> <span class="st">"Outcome"</span>) <span class="sc">+</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week07_chi_nonparametric_files/figure-html/nest-vis-1.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Far more nests fledged at the trapped site.</p>
+</section>
+<section id="check-assumptions-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="check-assumptions-1">3. Check assumptions</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 43%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Assumption</th>
+<th style="text-align: left;">How to check</th>
+<th style="text-align: left;">Here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Independence</strong>: each nest is counted once, in one cell only</td>
+<td style="text-align: left;">Study design</td>
+<td style="text-align: left;">✅ Each nest monitored once</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Expected counts</strong> of at least 5 in every cell</td>
+<td style="text-align: left;"><code>chisq.test(table)$expected</code></td>
+<td style="text-align: left;">✅ See below</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">The data are <strong>counts</strong> (not percentages or means)</td>
+<td style="text-align: left;">Look at the table</td>
+<td style="text-align: left;">✅ Numbers of nests</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Expected counts if H0 were true: all should be 5 or more</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(nest_table)<span class="sc">$</span>expected</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>         
+          fledged failed
+  control    15.5   24.5
+  trapped    15.5   24.5</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>When is a chi-square test NOT appropriate? (click to expand)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 64%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Situation</th>
+<th style="text-align: left;">What to do instead</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Any expected count is below 5</td>
+<td style="text-align: left;"><strong>Fisher’s exact test</strong> (B2)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The same individuals are counted more than once (e.g.&nbsp;the same nests in two years)</td>
+<td style="text-align: left;">Observations are not independent: a mixed-effects model (Week 12)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">You have percentages or proportions, not counts</td>
+<td style="text-align: left;">Go back to the counts. A chi-square test on percentages gives the wrong answer</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">You want to include a numeric predictor (e.g.&nbsp;distance to the nearest fox den) or several predictors</td>
+<td style="text-align: left;">Logistic regression (Week 11)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="model-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="model-1">4. Model</h3>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Two-sample test for proportions: compares the proportion in the FIRST column (fledged)</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>nest_prop <span class="ot">&lt;-</span> <span class="fu">prop.test</span>(nest_table)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>nest_prop</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    2-sample test for equality of proportions with continuity correction
+
+data:  nest_table
+X-squared = 13.483, df = 1, p-value = 0.0002408
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ -0.6421302 -0.2078698
+sample estimates:
+prop 1 prop 2 
+ 0.175  0.600 </code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Chi-square test of independence on the same table: the same X-squared and p-value</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(nest_table)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pearson's Chi-squared test with Yates' continuity correction
+
+data:  nest_table
+X-squared = 13.483, df = 1, p-value = 0.0002408</code></pre>
+</div>
+</div>
+</section>
+<section id="interpret-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="interpret-1">5. Interpret</h3>
+<ul>
+<li><code>X-squared</code>: the chi-square statistic. By default R applies <em>Yates’ continuity correction</em> to 2 × 2 tables, which makes the test slightly more cautious.</li>
+<li><code>df</code>: degrees of freedom, (2 − 1) × (2 − 1) = 1.</li>
+<li><code>prop 1</code> and <code>prop 2</code>: the proportion of nests that fledged at the control and trapped sites.</li>
+<li><code>95 percent confidence interval</code>: the likely range of the difference between the two proportions.</li>
+</ul>
+<p><strong>Results sentence</strong>:</p>
+<blockquote class="blockquote">
+<p>Predator trapping improved nesting success: 60% of nests fledged at least one chick at the trapped site compared with 18% at the control site (difference = 42 percentage points, 95% CI 21–64; χ<sup>2</sup><sub>1</sub> = 13.48, <em>p</em> &lt; 0.001; Fig. 2). Because only one site of each type was monitored, the difference could also reflect other differences between the two sites (see <a href="./research_design.html">Research Design</a>).</p>
+</blockquote>
+</section>
+</section>
+<section id="b2.-small-samples-fishers-exact-test" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="b2.-small-samples-fishers-exact-test">B2. Small samples: Fisher’s exact test</h2>
+<p><strong>Question</strong>: Does the survival of fur seal pups differ between Shoalwater Islands Marine Park (Rockingham) and Sydney Harbour?</p>
+<p>This is the example from the lecture. With small samples, typing the table in by hand is quicker than making a data file. <code>matrix()</code> fills the table <strong>column by column</strong>.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>seal_table <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">5</span>,   <span class="co"># survived: Shoalwater, Sydney</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>                       <span class="dv">2</span>, <span class="dv">7</span>),   <span class="co"># died:     Shoalwater, Sydney</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>                     <span class="at">nrow =</span> <span class="dv">2</span>,</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>                     <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="at">site    =</span> <span class="fu">c</span>(<span class="st">"Shoalwater"</span>, <span class="st">"Sydney"</span>),</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>                                     <span class="at">outcome =</span> <span class="fu">c</span>(<span class="st">"survived"</span>, <span class="st">"died"</span>)))</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>seal_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>            outcome
+site         survived died
+  Shoalwater       12    2
+  Sydney            5    7</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Expected counts: two are below 5, so a chi-square test is not reliable</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(seal_table)<span class="sc">$</span>expected</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>            outcome
+site         survived     died
+  Shoalwater 9.153846 4.846154
+  Sydney     7.846154 4.153846</code></pre>
+</div>
+</div>
+<p>Fisher’s exact test calculates the probability of tables at least as extreme as this one directly, so it does not need large expected counts.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>seal_fisher <span class="ot">&lt;-</span> <span class="fu">fisher.test</span>(seal_table)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>seal_fisher</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Fisher's Exact Test for Count Data
+
+data:  seal_table
+p-value = 0.03753
+alternative hypothesis: true odds ratio is not equal to 1
+95 percent confidence interval:
+   0.9952525 101.0118896
+sample estimates:
+odds ratio 
+  7.641581 </code></pre>
+</div>
+</div>
+<p>The output also gives an <strong>odds ratio</strong>: the odds of surviving at Shoalwater divided by the odds at Sydney (you will meet odds ratios again in Week 11).</p>
+<blockquote class="blockquote">
+<p>Pup survival differed between sites (Fisher’s exact test, <em>p</em> = 0.038): 12 of 14 pups survived at Shoalwater Islands Marine Park compared with 5 of 12 in Sydney Harbour.</p>
+</blockquote>
+</section>
+<section id="b3.-goodness-of-fit-do-lizards-prefer-a-habitat" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="b3.-goodness-of-fit-do-lizards-prefer-a-habitat">B3. Goodness of fit: do lizards prefer a habitat?</h2>
+<p><strong>Question</strong>: Do mountain dragons use habitats in proportion to their availability?</p>
+<p>So far we have compared two categorical variables. A <strong>goodness-of-fit test</strong> asks whether the counts in the categories of <strong>one</strong> variable match proportions you expect in advance. During a survey, 90 mountain dragons were found: 22 in sandy, 41 in rocky and 27 in vegetated habitat. A habitat map shows that the study area is 40% sandy, 30% rocky and 30% vegetated. If lizards used habitats at random, the counts should follow these proportions.</p>
+<ul>
+<li>H<sub>0</sub>: lizards are found in each habitat in proportion to its area (40:30:30).</li>
+<li>H<sub>1</sub>: lizards use some habitats more, and others less, than expected.</li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>lizard_counts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">sandy =</span> <span class="dv">22</span>, <span class="at">rocky =</span> <span class="dv">41</span>, <span class="at">vegetated =</span> <span class="dv">27</span>) <span class="co"># observed counts</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>habitat_area  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.3</span>, <span class="fl">0.3</span>)                          <span class="co"># expected proportions (must add up to 1)</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>lizard_gof <span class="ot">&lt;-</span> <span class="fu">chisq.test</span>(lizard_counts, <span class="at">p =</span> habitat_area)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>lizard_gof</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Chi-squared test for given probabilities
+
+data:  lizard_counts
+X-squared = 12.704, df = 2, p-value = 0.001744</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Observed and expected counts side by side</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">observed =</span> lizard_counts,</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>      <span class="at">expected =</span> lizard_gof<span class="sc">$</span>expected)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>         sandy rocky vegetated
+observed    22    41        27
+expected    36    27        27</code></pre>
+</div>
+</div>
+<p>All expected counts are above 5, so the test is valid.</p>
+<blockquote class="blockquote">
+<p>Mountain dragons did not use habitats in proportion to their availability (χ<sup>2</sup><sub>2</sub> = 12.7, <em>p</em> = 0.002). More lizards were found in rocky habitat (41) than expected from its area (27), and fewer in sandy habitat (22 vs 36).</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Without <code>p =</code>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If you leave out <code>p</code>, <code>chisq.test()</code> tests whether the counts are <strong>equal</strong> in every category. That is only sensible if every category is equally available.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="assessment" class="level1 unnumbered">
+<h1 class="unnumbered">Assessment</h1>
+<p>Task to complete before the end of the workshop. As in Week 5, fill in the blanks (<code>___</code>), write the code where you see <code># WRITE YOUR CODE HERE</code> (the <code># HINT</code> points you to the section of this page with an example), fix the one mistake in each chunk marked <code># CHECK THIS CODE</code>, and answer the questions as <code>#</code> comments. This week you write the plots and one test yourself.</p>
+<p><a href="assessments/week07_assessment.R" class="btn btn-danger btn-sm download-btn" download="week07_assessment.R"><i class="bi bi-download"></i> week07_assessment.R</a> <a href="data/frog_habitat_sex.csv" class="btn btn-outline-danger btn-sm download-btn" download="frog_habitat_sex.csv"><i class="bi bi-download"></i> frog_habitat_sex.csv</a> <a href="data/invaded.csv" class="btn btn-outline-danger btn-sm download-btn" download="invaded.csv"><i class="bi bi-download"></i> invaded.csv</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Litoria_caerulea.jpg" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>A green tree frog (<em>Litoria caerulea</em>).</figcaption>
+</figure>
+</div>
+<p><strong>Question 1. Is the sex of green tree frogs associated with habitat? (chi-square test of independence).</strong> Male green tree frogs call from exposed perches to attract females, so they may be easier to find in some habitats than others. Researchers searched <strong>urban</strong> trees, <strong>forest</strong> and <strong>rocky</strong> areas at night and recorded the sex of every frog they caught. Each row of <code>frog_habitat_sex.csv</code> is one frog.</p>
+<p><strong>Hypothesis</strong>: the sex ratio of captured frogs differs among habitats.</p>
+<ol type="a">
+<li>Write the null and alternative hypotheses.</li>
+<li>Make a contingency table of habitat × sex and plot the proportion of males and females in each habitat.</li>
+<li>Check the expected counts and fix the mistake in the test code.</li>
+<li>Complete the results sentence.</li>
+</ol>
+<p><strong>Question 2. Native plants in invaded grassland (Wilcoxon rank-sum test).</strong> An exotic grass has spread into part of a native grassland. Ecologists counted the number of native plant species in 1 m<sup>2</sup> quadrats in the <strong>invaded</strong> area and in a nearby <strong>uninvaded</strong> area. The counts are small whole numbers, so they decided to compare the groups with a rank-based test.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable in <code>invaded.csv</code></th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>Native_count</code></td>
+<td style="text-align: left;">Response (y)</td>
+<td style="text-align: left;">Number of native plant species in a quadrat</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Group</code></td>
+<td style="text-align: left;">Predictor (x)</td>
+<td style="text-align: left;"><code>Invaded</code> or <code>Uninvaded</code></td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Calculate the median and interquartile range of each group and plot the data.</li>
+<li>Fix the mistake in the test code and run the Wilcoxon rank-sum test.</li>
+<li>Complete the results sentence.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How your assessment is marked
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Submit <strong>one R script</strong> (<code>.R</code>) before the end of the class. Write your answers to written questions as <code>#</code> comments next to the code that produced them.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 74%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Score</th>
+<th style="text-align: left;">What it looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: left;">No submission or no attempt.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.25</td>
+<td style="text-align: left;">Submitted, but a very poor attempt (e.g.&nbsp;incomplete, or lots of gaps).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.5</td>
+<td style="text-align: left;">Most questions answered, <strong>or</strong> all answered but most annotations missing.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.75</td>
+<td style="text-align: left;">All questions answered, but some annotations missing or some answers incorrect.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Everything completed, with annotations on all code so the marker can follow it.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tip</strong>: an annotation is a short <code>#</code> comment that says <em>what</em> the line does and <em>why</em>. For example: <code># remove the one plant with a stem dry mass of 7.4 g (data entry error)</code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="additional-resources" class="level1 unnumbered">
+<h1 class="unnumbered">Additional resources</h1>
+<ul>
+<li><a href="https://statisticsbyjim.com/hypothesis-testing/nonparametric-parametric-tests/">Statistics by Jim: Nonparametric tests vs parametric tests</a>: a clear guide to when each is the better choice.</li>
+<li><a href="https://statsandr.com/blog/chi-square-test-of-independence-in-r/">Stats and R: Chi-square test of independence in R</a>: a short worked example, including Fisher’s exact test.</li>
+<li><span class="citation" data-cites="Steel2013">Steel et al. (<a href="references.html#ref-Steel2013" role="doc-biblioref">2013</a>)</span> <em>Applied statistics in ecology: common pitfalls and simple solutions</em>.</li>
+<li>Quinn &amp; Keough <span class="citation" data-cites="Quinn2002">(<a href="references.html#ref-Quinn2002" role="doc-biblioref">2002</a>)</span>, chapters 3 (non-parametric tests) and 14 (analysing frequencies).</li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Quinn2002" class="csl-entry" role="listitem">
+<strong>Quinn, G. P. and Keough, M. J.</strong> (2002). <em><a href="https://doi.org/10.1017/CBO9780511806384">Experimental design and data analysis for biologists</a></em>. Cambridge: Cambridge University Press.
+</div>
+<div id="ref-Steel2013" class="csl-entry" role="listitem">
+<strong>Steel, E. A., Kennedy, M. C., Cunningham, P. G. and Stanovick, J. S.</strong> (2013). <a href="https://doi.org/10.1890/ES13-00160.1">Applied statistics in ecology: Common pitfalls and simple solutions</a>. <em>Ecosphere</em> <strong>4</strong>, 115.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nicholaswunz\.github\.io\/ecs200\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./week06_time_series.html" class="pagination-link" aria-label="OPTIONAL: Time Series">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">OPTIONAL: Time Series</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./week08_multiple_regression.html" class="pagination-link" aria-label="Multiple Regression">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Multiple Regression</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>This book was built with <a href="https://quarto.org/">Quarto</a>. This work is licensed under a <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC-BY-NC-ND 4.0 Int License</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

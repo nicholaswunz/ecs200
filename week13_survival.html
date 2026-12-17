@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -80,7 +80,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-c140cb0e3f64d73de25775a391ba3148.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -248,14 +248,14 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./week07_regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Linear and Multiple Regression</span></span></a>
+  <a href="./week07_chi_nonparametric.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chi-square and Non-parametric Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./week08_glm_counts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Generalised Linear Models: Count Data</span></span></a>
+  <a href="./week08_multiple_regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Multiple Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -272,8 +272,8 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./week11_glm_binary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Generalised Linear Models: Binary Data</span></span></a>
+  <a href="./week11_glm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Generalised Linear Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -946,7 +946,7 @@ Score (logrank) test = 44.71  on 2 df,   p=2e-10</code></pre>
 </section>
 <section id="assessment" class="level1 unnumbered">
 <h1 class="unnumbered">Assessment</h1>
-<p>Task to complete before the end of the workshop.</p>
+<p>Task to complete before the end of the workshop. As in the last workshop of the unit, you <strong>write almost all of the code yourself</strong>, from importing the data to the final model, the way you will for your own projects. Each <code># WRITE YOUR CODE HERE</code> has a <code># HINT</code> naming the functions to use and the section of this page with an example. Fix the one mistake in the chunk marked <code># CHECK THIS CODE</code>, and answer the questions as <code>#</code> comments.</p>
 <p><a href="assessments/week13_assessment.R" class="btn btn-danger btn-sm download-btn" download="week13_assessment.R"><i class="bi bi-download"></i> week13_assessment.R</a> <a href="data/ant_knockdown.csv" class="btn btn-outline-danger btn-sm download-btn" download="ant_knockdown.csv"><i class="bi bi-download"></i> ant_knockdown.csv</a></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -956,15 +956,41 @@ Score (logrank) test = 44.71  on 2 df,   p=2e-10</code></pre>
 </div>
 <p><strong>Are city ants more heat tolerant?</strong> Cities are hotter than the surrounding countryside (the urban heat island). To test whether urban ants tolerate heat better, workers of one ant species were collected from <strong>rural</strong> and <strong>urban</strong> colonies and placed individually in vials in a heat block at a constant 42 °C. The <strong>knockdown time</strong> (minutes until the ant lost coordination and could no longer stand) was recorded. The trial stopped after <strong>60 minutes</strong>, so ants still standing at 60 minutes were censored. Head width (mm) was measured as an index of body size.</p>
 <p><strong>Note</strong>: For the purpose of this exercise, we assume the ants are <em>independent</em> of their colonies. In reality, we would need to include colony source as a random effect due to genetic similarities among related ant individuals.</p>
-<p>Columns: <code>ant_id</code>, <code>origin</code> (rural/urban), <code>head_width</code> (mm), <code>knockdown_min</code> (minutes), <code>status</code> (1 = knocked down, 0 = still standing at 60 minutes).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable in <code>ant_knockdown.csv</code></th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>origin</code></td>
+<td style="text-align: left;"><code>rural</code> or <code>urban</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>head_width</code></td>
+<td style="text-align: left;">Head width (mm)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>knockdown_min</code></td>
+<td style="text-align: left;">Time until knockdown, or 60 if the ant was still standing (minutes)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>status</code></td>
+<td style="text-align: left;"><code>1</code> = knocked down (event), <code>0</code> = still standing at 60 minutes (censored)</td>
+</tr>
+</tbody>
+</table>
 <ol type="1">
-<li>Import the data, check its structure and count how many ants from each origin were knocked down and how many were censored.</li>
-<li>Explain in one or two sentences why a <em>t</em>-test comparing <code>knockdown_min</code> between origins would give a misleading answer.</li>
-<li>Plot Kaplan–Meier curves of the proportion of ants still standing over time for each origin, and report the median knockdown time for each origin.</li>
-<li>Use a log-rank test to compare the two origins.</li>
-<li>Fit a Cox model with <code>origin</code> and <code>head_width</code> as predictors and check the proportional hazards assumption.</li>
-<li>Report and interpret the hazard ratios for origin and head width (careful: here the “event” is being knocked down, so what does a hazard ratio below 1 mean?).</li>
-<li>Write a results sentence.</li>
+<li>Import the data, count how many ants from each origin were knocked down or censored, and explain in one sentence why a <em>t</em>-test on <code>knockdown_min</code> would be misleading.</li>
+<li>Plot Kaplan–Meier curves for each origin, report the median knockdown times, and compare the origins with a log-rank test.</li>
+<li>Fit a Cox model with <code>origin</code> and <code>head_width</code>, fix the mistake in the code, and check the proportional hazards assumption.</li>
+<li>Complete the sentences that interpret the hazard ratios (careful: here the “event” is being knocked down, so what does a hazard ratio below 1 mean?).</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">

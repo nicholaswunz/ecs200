@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nicholaswunz.github.io/ecs200/index.html</loc>
-    <lastmod>2026-10-19T03:47:53.307Z</lastmod>
+    <lastmod>2026-12-17T01:28:52.571Z</lastmod>
   </url>
   <url>
     <loc>https://nicholaswunz.github.io/ecs200/R_intro.html</loc>
@@ -14,11 +14,11 @@
   </url>
   <url>
     <loc>https://nicholaswunz.github.io/ecs200/week02_tidy_data.html</loc>
-    <lastmod>2026-10-19T03:40:38.000Z</lastmod>
+    <lastmod>2026-12-17T01:28:53.525Z</lastmod>
   </url>
   <url>
     <loc>https://nicholaswunz.github.io/ecs200/week03_descriptive_stats.html</loc>
-    <lastmod>2026-10-19T03:40:38.000Z</lastmod>
+    <lastmod>2026-12-17T01:28:53.528Z</lastmod>
   </url>
   <url>
     <loc>https://nicholaswunz.github.io/ecs200/week04_diversity.html</loc>
@@ -26,19 +26,19 @@
   </url>
   <url>
     <loc>https://nicholaswunz.github.io/ecs200/week05_inference.html</loc>
-    <lastmod>2026-10-19T03:40:38.000Z</lastmod>
+    <lastmod>2026-12-17T02:15:08.415Z</lastmod>
   </url>
   <url>
     <loc>https://nicholaswunz.github.io/ecs200/week06_time_series.html</loc>
-    <lastmod>2026-10-19T03:40:38.000Z</lastmod>
+    <lastmod>2026-12-17T01:28:51.695Z</lastmod>
   </url>
   <url>
-    <loc>https://nicholaswunz.github.io/ecs200/week07_regression.html</loc>
-    <lastmod>2026-10-19T03:40:38.000Z</lastmod>
+    <loc>https://nicholaswunz.github.io/ecs200/week07_chi_nonparametric.html</loc>
+    <lastmod>2026-12-17T02:15:08.867Z</lastmod>
   </url>
   <url>
-    <loc>https://nicholaswunz.github.io/ecs200/week08_glm_counts.html</loc>
-    <lastmod>2026-10-19T03:40:38.000Z</lastmod>
+    <loc>https://nicholaswunz.github.io/ecs200/week08_multiple_regression.html</loc>
+    <lastmod>2026-12-17T02:15:08.872Z</lastmod>
   </url>
   <url>
     <loc>https://nicholaswunz.github.io/ecs200/week09_spatial.html</loc>
@@ -49,24 +49,24 @@
     <lastmod>2026-10-19T03:40:38.000Z</lastmod>
   </url>
   <url>
-    <loc>https://nicholaswunz.github.io/ecs200/week11_glm_binary.html</loc>
-    <lastmod>2026-10-19T03:40:38.000Z</lastmod>
+    <loc>https://nicholaswunz.github.io/ecs200/week11_glm.html</loc>
+    <lastmod>2026-12-17T02:15:08.875Z</lastmod>
   </url>
   <url>
     <loc>https://nicholaswunz.github.io/ecs200/week12_mixed_models.html</loc>
-    <lastmod>2026-10-19T03:40:38.000Z</lastmod>
+    <lastmod>2026-12-17T02:15:09.351Z</lastmod>
   </url>
   <url>
     <loc>https://nicholaswunz.github.io/ecs200/week13_survival.html</loc>
-    <lastmod>2026-10-19T03:46:16.716Z</lastmod>
+    <lastmod>2026-12-17T02:15:09.356Z</lastmod>
   </url>
   <url>
     <loc>https://nicholaswunz.github.io/ecs200/the_islands.html</loc>
-    <lastmod>2026-10-19T03:40:44.000Z</lastmod>
+    <lastmod>2026-12-17T01:28:53.079Z</lastmod>
   </url>
   <url>
     <loc>https://nicholaswunz.github.io/ecs200/research_design.html</loc>
-    <lastmod>2026-10-19T03:40:38.000Z</lastmod>
+    <lastmod>2026-12-17T01:28:53.040Z</lastmod>
   </url>
   <url>
     <loc>https://nicholaswunz.github.io/ecs200/references.html</loc>

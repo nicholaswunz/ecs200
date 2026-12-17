@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -91,7 +91,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./week13_survival.html" rel="next">
-<link href="./week11_glm_binary.html" rel="prev">
+<link href="./week11_glm.html" rel="prev">
 <link href="./images/MU_CREST_Red.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -99,7 +99,7 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-c140cb0e3f64d73de25775a391ba3148.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -267,14 +267,14 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./week07_regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Linear and Multiple Regression</span></span></a>
+  <a href="./week07_chi_nonparametric.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chi-square and Non-parametric Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./week08_glm_counts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Generalised Linear Models: Count Data</span></span></a>
+  <a href="./week08_multiple_regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Multiple Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -291,8 +291,8 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./week11_glm_binary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Generalised Linear Models: Binary Data</span></span></a>
+  <a href="./week11_glm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Generalised Linear Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -362,7 +362,7 @@ window.Quarto = {
   <li><a href="#check-assumptions" id="toc-check-assumptions" class="nav-link" data-scroll-target="#check-assumptions">3. Check assumptions</a></li>
   <li><a href="#model" id="toc-model" class="nav-link" data-scroll-target="#model">4. Model</a></li>
   <li><a href="#interpret" id="toc-interpret" class="nav-link" data-scroll-target="#interpret">5. Interpret</a></li>
-  <li><a href="#revisiting-week-7-crabs-in-marshes" id="toc-revisiting-week-7-crabs-in-marshes" class="nav-link" data-scroll-target="#revisiting-week-7-crabs-in-marshes">Revisiting Week 7: crabs in marshes</a></li>
+  <li><a href="#revisiting-week-5-crabs-in-marshes" id="toc-revisiting-week-5-crabs-in-marshes" class="nav-link" data-scroll-target="#revisiting-week-5-crabs-in-marshes">Revisiting Week 5: crabs in marshes</a></li>
   <li><a href="#assessment" id="toc-assessment" class="nav-link" data-scroll-target="#assessment">Assessment</a></li>
   <li><a href="#additional-resources" id="toc-additional-resources" class="nav-link" data-scroll-target="#additional-resources">Additional resources</a></li>
   </ul>
@@ -687,6 +687,31 @@ $ sprint_speed &lt;dbl&gt; 1.10, 1.10, 1.36, 1.71, 1.64, 1.84, 1.95, 2.32, 1.35,
 <section id="how-many-groups-do-i-need" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="how-many-groups-do-i-need">How many groups do I need?</h3>
 <p>The model estimates the <em>variation among groups</em> from the groups you sampled, so it needs enough of them. A common guideline is <strong>at least 5 levels</strong>, and preferably more, for a random effect <span class="citation" data-cites="Harrison2018">(<a href="references.html#ref-Harrison2018" role="doc-biblioref">Harrison et al., 2018</a>)</span>. With only 2–3 sites, include site as a fixed effect instead.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>The lecture example: ANOVA with a random effect (click to expand)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The fixed effect does not have to be numeric. In the lecture, ecologists counted fledglings in <strong>artificial</strong> and <strong>natural</strong> nests spread across <strong>10 forest patches</strong>. Nests in the same patch share the same habitat, so patch is a random effect, and the model is a one-way ANOVA with a random effect. The code has exactly the same form as for the lizards:</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Not run: the code you would use for the nest-box study in the lecture</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>nest_lmm <span class="ot">&lt;-</span> lmerTest<span class="sc">::</span><span class="fu">lmer</span>(fledglings <span class="sc">~</span> nest_type <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> patch), <span class="at">data =</span> nest_data)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(nest_lmm) <span class="co"># the nest_type row compares artificial with natural nests</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Whether the fixed effect is a number (temperature) or a group (nest type), the random intercept does the same job: it stops observations from the same group being treated as independent.</p>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="visualise" class="level2 unnumbered">
@@ -695,11 +720,11 @@ $ sprint_speed &lt;dbl&gt; 1.10, 1.10, 1.36, 1.71, 1.64, 1.84, 1.95, 2.32, 1.35,
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(lizard_rm, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> temperature, <span class="at">y =</span> sprint_speed, <span class="at">group =</span> lizard_id)) <span class="sc">+</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span>   <span class="co"># one line per lizard</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Test temperature (°C)"</span>, <span class="at">y =</span> <span class="st">"Sprint speed (m/s)"</span>) <span class="sc">+</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(lizard_rm, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> temperature, <span class="at">y =</span> sprint_speed, <span class="at">group =</span> lizard_id)) <span class="sc">+</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span>   <span class="co"># one line per lizard</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Test temperature (°C)"</span>, <span class="at">y =</span> <span class="st">"Sprint speed (m/s)"</span>) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -717,11 +742,11 @@ $ sprint_speed &lt;dbl&gt; 1.10, 1.10, 1.36, 1.71, 1.64, 1.84, 1.95, 2.32, 1.35,
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Random intercept model</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>lizard_lmm <span class="ot">&lt;-</span> lmerTest<span class="sc">::</span><span class="fu">lmer</span>(sprint_speed <span class="sc">~</span> temperature <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> lizard_id),</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>                             <span class="at">data =</span> lizard_rm)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>performance<span class="sc">::</span><span class="fu">check_model</span>(lizard_lmm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Random intercept model</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>lizard_lmm <span class="ot">&lt;-</span> lmerTest<span class="sc">::</span><span class="fu">lmer</span>(sprint_speed <span class="sc">~</span> temperature <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> lizard_id),</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                             <span class="at">data =</span> lizard_rm)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>performance<span class="sc">::</span><span class="fu">check_model</span>(lizard_lmm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -773,7 +798,7 @@ $ sprint_speed &lt;dbl&gt; 1.10, 1.10, 1.36, 1.71, 1.64, 1.84, 1.95, 2.32, 1.35,
 </tbody>
 </table>
 <div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -782,7 +807,7 @@ $ sprint_speed &lt;dbl&gt; 1.10, 1.10, 1.36, 1.71, 1.64, 1.84, 1.95, 2.32, 1.35,
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <table class="caption-top table">
 <colgroup>
@@ -835,7 +860,7 @@ $ sprint_speed &lt;dbl&gt; 1.10, 1.10, 1.36, 1.71, 1.64, 1.84, 1.95, 2.32, 1.35,
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lizard_lmm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lizard_lmm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
@@ -889,8 +914,8 @@ temperature -0.617</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 95% confidence intervals for the fixed effects (Wald method, fast and fine here)</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(lizard_lmm, <span class="at">parm =</span> <span class="st">"beta_"</span>, <span class="at">method =</span> <span class="st">"Wald"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 95% confidence intervals for the fixed effects (Wald method, fast and fine here)</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(lizard_lmm, <span class="at">parm =</span> <span class="st">"beta_"</span>, <span class="at">method =</span> <span class="st">"Wald"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>                 2.5 %     97.5 %
@@ -899,8 +924,8 @@ temperature 0.03927091 0.04929159</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Intraclass correlation (ICC): proportion of the unexplained variance due to lizards</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>performance<span class="sc">::</span><span class="fu">icc</span>(lizard_lmm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Intraclass correlation (ICC): proportion of the unexplained variance due to lizards</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>performance<span class="sc">::</span><span class="fu">icc</span>(lizard_lmm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># Intraclass Correlation Coefficient
@@ -910,8 +935,8 @@ temperature 0.03927091 0.04929159</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># R-squared: marginal = fixed effects only; conditional = fixed + random effects</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>performance<span class="sc">::</span><span class="fu">r2</span>(lizard_lmm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># R-squared: marginal = fixed effects only; conditional = fixed + random effects</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>performance<span class="sc">::</span><span class="fu">r2</span>(lizard_lmm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># R2 for Mixed Models
@@ -924,10 +949,10 @@ temperature 0.03927091 0.04929159</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>lizard_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(sprint_speed <span class="sc">~</span> temperature, <span class="at">data =</span> lizard_rm)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Same slope, different standard error</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lizard_lm)<span class="sc">$</span>coefficients[<span class="st">"temperature"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>lizard_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(sprint_speed <span class="sc">~</span> temperature, <span class="at">data =</span> lizard_rm)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Same slope, different standard error</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lizard_lm)<span class="sc">$</span>coefficients[<span class="st">"temperature"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>    Estimate   Std. Error      t value     Pr(&gt;|t|) 
@@ -935,7 +960,7 @@ temperature 0.03927091 0.04929159</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lizard_lmm)<span class="sc">$</span>coefficients[<span class="st">"temperature"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lizard_lmm)<span class="sc">$</span>coefficients[<span class="st">"temperature"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>    Estimate   Std. Error           df      t value     Pr(&gt;|t|) 
@@ -946,10 +971,10 @@ temperature 0.03927091 0.04929159</code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>lizard_pred <span class="ot">&lt;-</span> ggeffects<span class="sc">::</span><span class="fu">predict_response</span>(lizard_lmm, <span class="at">terms =</span> <span class="st">"temperature"</span>)</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(lizard_pred, <span class="at">show_data =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">title =</span> <span class="cn">NULL</span>, <span class="at">x =</span> <span class="st">"Test temperature (°C)"</span>, <span class="at">y =</span> <span class="st">"Sprint speed (m/s)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>lizard_pred <span class="ot">&lt;-</span> ggeffects<span class="sc">::</span><span class="fu">predict_response</span>(lizard_lmm, <span class="at">terms =</span> <span class="st">"temperature"</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(lizard_pred, <span class="at">show_data =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">title =</span> <span class="cn">NULL</span>, <span class="at">x =</span> <span class="st">"Test temperature (°C)"</span>, <span class="at">y =</span> <span class="st">"Sprint speed (m/s)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -973,28 +998,28 @@ temperature 0.03927091 0.04929159</code></pre>
 <p>Sprint speed increased with temperature by 0.044 m/s per °C (95% CI 0.039–0.049; <em>t</em><sub>47</sub> = 17.3, <em>p</em> &lt; 0.001; Fig. 1). Individual lizards differed consistently in speed (SD among lizards = 0.31 m/s; ICC = 0.92).</p>
 </blockquote>
 </section>
-<section id="revisiting-week-7-crabs-in-marshes" class="level1 unnumbered">
-<h1 class="unnumbered">Revisiting Week 7: crabs in marshes</h1>
+<section id="revisiting-week-5-crabs-in-marshes" class="level1 unnumbered">
+<h1 class="unnumbered">Revisiting Week 5: crabs in marshes</h1>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/Minuca_pugnax.jpg" class="img-fluid figure-img" style="width:90.0%"></p>
 <figcaption>Atlantic marsh fiddler crab (<em>Minuca pugnax</em>).</figcaption>
 </figure>
 </div>
-<p>In Week 7 we regressed fiddler crab size on latitude using 392 crabs, but they came from only <strong>13 marshes</strong>, and every crab in a marsh has the same latitude. The predictor varies only <em>between</em> marshes, so the real replication for the latitude effect is closer to 13 than to 392. A random intercept for marsh (<code>site</code>) fixes this.</p>
+<p>In Week 5 we regressed fiddler crab size on latitude using 392 crabs, but they came from only <strong>13 marshes</strong>, and every crab in a marsh has the same latitude. The predictor varies only <em>between</em> marshes, so the real replication for the latitude effect is closer to 13 than to 392. A random intercept for marsh (<code>site</code>) fixes this.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>crab_data <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/pie_crab.csv"</span>)</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Week 7 model: treats 392 crabs as independent</span></span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>crab_lm  <span class="ot">&lt;-</span> <span class="fu">lm</span>(size <span class="sc">~</span> latitude, <span class="at">data =</span> crab_data)</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Mixed model: crabs are grouped within marshes</span></span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>crab_lmm <span class="ot">&lt;-</span> lmerTest<span class="sc">::</span><span class="fu">lmer</span>(size <span class="sc">~</span> latitude <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> site), <span class="at">data =</span> crab_data)</span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare the latitude estimate and its standard error</span></span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(crab_lm)<span class="sc">$</span>coefficients[<span class="st">"latitude"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>crab_data <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/pie_crab.csv"</span>)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Week 5 model: treats 392 crabs as independent</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>crab_lm  <span class="ot">&lt;-</span> <span class="fu">lm</span>(size <span class="sc">~</span> latitude, <span class="at">data =</span> crab_data)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Mixed model: crabs are grouped within marshes</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>crab_lmm <span class="ot">&lt;-</span> lmerTest<span class="sc">::</span><span class="fu">lmer</span>(size <span class="sc">~</span> latitude <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> site), <span class="at">data =</span> crab_data)</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare the latitude estimate and its standard error</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(crab_lm)<span class="sc">$</span>coefficients[<span class="st">"latitude"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>    Estimate   Std. Error      t value     Pr(&gt;|t|) 
@@ -1002,7 +1027,7 @@ temperature 0.03927091 0.04929159</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(crab_lmm)<span class="sc">$</span>coefficients[<span class="st">"latitude"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(crab_lmm)<span class="sc">$</span>coefficients[<span class="st">"latitude"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>    Estimate   Std. Error           df      t value     Pr(&gt;|t|) 
@@ -1013,7 +1038,7 @@ temperature 0.03927091 0.04929159</code></pre>
 </section>
 <section id="assessment" class="level1 unnumbered">
 <h1 class="unnumbered">Assessment</h1>
-<p>Task to complete before the end of the workshop.</p>
+<p>Task to complete before the end of the workshop. This week there are no blanks to fill in: you <strong>write most of the code yourself</strong>, using this page as your guide. Each <code># WRITE YOUR CODE HERE</code> has a <code># HINT</code> naming the functions to use and the section of this page with an example. As before, fix the one mistake in the chunk marked <code># CHECK THIS CODE</code>, and answer the questions as <code>#</code> comments.</p>
 <p><a href="assessments/week12_assessment.R" class="btn btn-danger btn-sm download-btn" download="week12_assessment.R"><i class="bi bi-download"></i> week12_assessment.R</a> <a href="data/seagrass_meadows.csv" class="btn btn-outline-danger btn-sm download-btn" download="seagrass_meadows.csv"><i class="bi bi-download"></i> seagrass_meadows.csv</a></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1022,19 +1047,51 @@ temperature 0.03927091 0.04929159</code></pre>
 </figure>
 </div>
 <p><strong>Seagrass shoot length and water depth.</strong> Seagrasses need light, and light decreases with depth. To test whether seagrass shoots are shorter in deeper water, divers sampled <strong>8 seagrass meadows</strong>. In each meadow they placed <strong>12 quadrats</strong> at different depths and measured the mean shoot length (cm) in each quadrat.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable in <code>seagrass_meadows.csv</code></th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>shoot_length_cm</code></td>
+<td style="text-align: left;">Response (y)</td>
+<td style="text-align: left;">Mean seagrass shoot length in the quadrat (cm)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>depth_m</code></td>
+<td style="text-align: left;">Fixed effect (x)</td>
+<td style="text-align: left;">Water depth of the quadrat (m)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>meadow</code></td>
+<td style="text-align: left;">Random effect</td>
+<td style="text-align: left;">Meadow the quadrat was in (<code>M1</code> to <code>M8</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>quadrat</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Quadrat number within the meadow</td>
+</tr>
+</tbody>
+</table>
 <ol type="1">
-<li>Import the data and check its structure. Which variable is the grouping (random) effect, and why should it be random rather than ignored?</li>
-<li>Plot shoot length against depth, with a different colour (or line) for each meadow. Describe the pattern within meadows and among meadows.</li>
-<li>Fit a linear model that ignores meadow (<code>lm()</code>), and a mixed model with a random intercept for meadow (<code>lmerTest::lmer()</code>).</li>
-<li>Check the assumptions of the mixed model with <code>performance::check_model()</code>.</li>
-<li>Report the depth effect (estimate, 95% CI, <em>p</em>-value) from the mixed model. How do the estimate and its standard error differ from the <code>lm()</code>?</li>
-<li>Report the among-meadow SD, the residual SD and the ICC. What do they tell you?</li>
-<li>Plot the predicted shoot length against depth with <code>ggeffects::predict_response()</code>.</li>
-<li>Write a results sentence.</li>
-<li>For next year’s survey, the team can afford about 100 quadrats. Would you recommend 5 meadows × 20 quadrats or 20 meadows × 5 quadrats if the aim is to make conclusions about seagrass meadows in general? Explain in one or two sentences.</li>
+<li>Import the data, plot shoot length against depth with a different colour for each meadow, and say why meadow should be a random effect.</li>
+<li>Fit the mixed model with a random intercept for meadow, fix the mistake in the code, and check its assumptions.</li>
+<li>Report the depth effect, the among-meadow SD and the ICC by completing the sentences.</li>
+<li>Compare the depth estimate and its standard error with an <code>lm()</code> that ignores meadow.</li>
+<li>Next year the team can afford about 100 quadrats. Would you recommend 5 meadows × 20 quadrats or 20 meadows × 5 quadrats, if the aim is to draw conclusions about seagrass meadows in general? Explain in one sentence.</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1043,7 +1100,7 @@ temperature 0.03927091 0.04929159</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Submit <strong>one R script</strong> (<code>.R</code>) before the end of the class. Write your answers to written questions as <code>#</code> comments next to the code that produced them.</p>
 <table class="caption-top table">
@@ -1574,8 +1631,8 @@ window._ojs.runtime.interpretFromScriptTags();
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./week11_glm_binary.html" class="pagination-link" aria-label="Generalised Linear Models: Binary Data">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Generalised Linear Models: Binary Data</span></span>
+      <a href="./week11_glm.html" class="pagination-link" aria-label="Generalised Linear Models">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Generalised Linear Models</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
